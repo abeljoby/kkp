@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev server: Start",
+      "type": "shell",
+      "command": "npm run dev -- --background",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Dev server: Status",
+      "type": "shell",
+      "command": "npm run astro -- dev status",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev server: Logs",
+      "type": "shell",
+      "command": "npm run astro -- dev logs",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev server: Stop",
+      "type": "shell",
+      "command": "npm run astro -- dev stop",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

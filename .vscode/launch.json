@@ -2,8 +2,9 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "command": "./node_modules/.bin/astro dev",
-      "name": "Development server",
+      "command": "npm run dev -- --background",
+      "cwd": "${workspaceFolder}",
+      "name": "Start dev server",
       "request": "launch",
       "type": "node-terminal"
     }

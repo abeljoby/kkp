@@ -19,6 +19,10 @@ npm run astro -- dev logs
 npm run astro -- dev stop
 ```
 
+In VS Code / Codespaces, open **Run and Debug**, select **Start dev server**, and click the green play button (or press **F5**). The configuration in `.vscode/launch.json` starts Astro in background mode from the workspace root. The launch command finishes while the server continues running; stopping the IDE launch does not stop the background server.
+
+**Terminal → Run Task** also offers **Dev server: Start**, **Status**, **Logs** and **Stop**, defined in `.vscode/tasks.json`. Use **Status** to find the actual port, then open that port in the Codespaces **Ports** panel and visit `/kkp/`. Use **Dev server: Stop** to shut down the server.
+
 To build and preview the production output locally:
 
 ```sh
@@ -38,7 +42,7 @@ The page has no working form submission or server-side behavior. Email and phone
 
 ## Design concepts
 
-The floating **Explore designs** control offers exactly seven saved directions, in this order:
+The floating **Explore designs** control offers eight saved directions, in this order:
 
 | Option | Direction | Content and layout |
 | --- | --- | --- |
@@ -49,10 +53,11 @@ The floating **Explore designs** control offers exactly seven saved directions, 
 | 05 | Signature · Requirement-led concepts | Royal blue and gold, requirement-led copy, interactive service explorer and company profiles |
 | 06 | Corporate · Requirement-led concepts | White and navy, requirement-led copy, interactive service explorer and company profiles |
 | 07 | Precision · Requirement-led concepts | Ink blue and gold, requirement-led copy, interactive service explorer and company profiles |
+| 08 | The Unfolding Lotus · Brand-led concept | Animated SVG lotus, scroll-driven photographic reveal, ivory editorial sections and shared company profiles |
 
 Option 01 is the default. Selection persists under `kkp-design-v3` in browser `localStorage`; blocked storage does not prevent switching. The previous storage key is not reused because the review set has changed. The standalone Modern, Heritage and Editorial options have been replaced in the switcher by the requested combined option; their historical source remains in Git.
 
-The first three reference concepts are preserved in `src/components/OriginalHome.astro` and isolated in `src/styles/original.css` under `.previous-shell`. Their anchors have a `previous-` prefix, and the hero photos now advance automatically without selectors or captions. All seven concepts now share the service strip, interactive company expansion and company preview described below. Pastel Serif uses `src/components/LegacyHome.astro` and `src/styles/legacy.css`, with colors and fonts overlaid by `src/styles/hybrid.css`. It retains Modern's section geometry rather than adopting Heritage's split hero or centered layouts. Option 04 uses `hbanner01.jpg` in place of the architectural illustration. Supporting text is at least 2px larger across desktop and mobile, including navigation, buttons, descriptions, labels, captions and footer text; heading and company-title sizes are unchanged. Its company cards show full-color photos above solid white text panels, with three columns on desktop, two on tablet and one on mobile.
+The first three reference concepts are preserved in `src/components/OriginalHome.astro` and isolated in `src/styles/original.css` under `.previous-shell`. Their anchors have a `previous-` prefix, and the hero photos now advance automatically without selectors or captions. All eight concepts share the service strip, interactive company expansion and company preview described below. Pastel Serif uses `src/components/LegacyHome.astro` and `src/styles/legacy.css`, with colors and fonts overlaid by `src/styles/hybrid.css`. It retains Modern's section geometry rather than adopting Heritage's split hero or centered layouts. Option 04 uses `hbanner01.jpg` in place of the architectural illustration. Supporting text is at least 2px larger across desktop and mobile, including navigation, buttons, descriptions, labels, captions and footer text; heading and company-title sizes are unchanged. Its company cards show full-color photos above solid white text panels, with three columns on desktop, two on tablet and one on mobile.
 
 The current three designs share the page in `src/pages/index.astro` and `.new-shell[data-design]` styles. Only one page is visible at a time; all page IDs are unique. Company identity and image mappings come from `src/data/group.ts`, while current editorial copy lives in `src/data/homepage.ts`. Changes to current copy do not rewrite the previous iterations.
 
@@ -60,9 +65,21 @@ Option 02 uses a navy top contact bar with light text, followed by the same ligh
 
 The previous and current Signature/Corporate/Precision designs retain Inter typography and the logo-derived blue, navy and gold palettes. The hybrid uses Heritage's `#142d4d` navy, `#d6a94c` gold and light neutral surfaces. Fonts load from Google Fonts with system fallbacks. The supplied logo is unchanged.
 
+### The Unfolding Lotus (option 08)
+
+The eighth direction is isolated in `src/components/LotusHome.astro`, `src/components/LotusMark.astro`, `src/styles/lotus.css` and `src/scripts/lotus-interactions.ts`. The supplied logo remains unchanged. A separate SVG illustration follows the logo’s petal silhouette, with individually drawn gold contours and pink fills. Royal blue, warm ivory, gold details and Cormorant Garamond headings carry through the page. The concept headline “Expertise, unfolding together” is proposed design copy, not client-approved wording. Decorative eyebrows, numbered section labels, illustration captions, brand taglines outside the official logo, and the hero scroll-cue strip have been removed for a cleaner presentation. Main headings, service information, factual image captions and contact details remain.
+
+Choose **08 — The Unfolding Lotus** in **Explore designs**, or open `/kkp/?design=lotus` for direct review. A valid `design` query parameter overrides the saved choice; changing designs updates that parameter if present. The default remains option 01, and all existing saved selections remain valid.
+
+The opening lotus draws and unfolds when option 08 becomes visible. On desktop widths above 900px, a short sticky photographic section uses native scroll progress to expand a petal-shaped image window into a full image. Scrolling upward reverses the transition. A gold contour connects the compositions. The service explorer uses the shared requirements and company mappings, with petal highlights and photography responding to disclosure selection, hover and keyboard focus. Company cards, the service strip and the company preview retain their shared implementations, with `lotus-` anchor prefixes.
+
+On mobile/tablet the photo is fully visible with no pinned scroll sequence. Reduced-motion preferences disable the illustration animation and scroll masking. No additional animation library, backend or runtime dependency is used. Without JavaScript, the original default design remains available; the lotus component itself renders complete static artwork, photo, native service disclosures and company descriptions. Existing archive imagery and provisional contact details are reused. Hosting and deployment configuration are unchanged.
+
+Option 08 validation: the static build passes. Production-browser checks cover all eight switcher choices at desktop and mobile widths, persisted selection, blocked storage, unique IDs, all eight service mappings, four keyboard-operated requirement disclosures, all six company previews and focus restoration. The new layout has no horizontal overflow at 320, 390, 600, 768, 1024, 1440 and 1920px; all six expanded company panels fit at 320, 390, 768 and 1440px. Touch pin/close, mobile navigation, reduced motion, scroll reversal and the no-JavaScript default were verified. Automated axe WCAG 2 A/AA and 2.1 AA checks found no violations in the new desktop or mobile view; this does not constitute a full accessibility audit.
+
 ### Scrolling service strip and company interactions
 
-All seven designs place **Find the service you need** in a box at the bottom of the hero, visually attached to the continuously moving row below. The heading box shares the strip’s background and text colors. The strip is 82px tall on desktop and 76px at tablet/mobile widths; it has no heading or pause/play button inside it. Links and actions across all seven designs use a shared, understated 16px stroke arrow pointing right. Diagonal arrows are reserved for external web pages; utility/contact links and non-interactive value rows omit arrows. Each theme supplies its own colors and typography; Pastel Serif retains its larger supporting text and white company-card panels.
+All eight designs place **Find the service you need** in a box at the bottom of the hero (the photographic scroll transition in option 08), visually attached to the continuously moving row below. The heading box shares the strip’s background and text colors. The strip is 82px tall on desktop and 76px at tablet/mobile widths; it has no heading or pause/play button inside it. Links and actions across all eight designs use a shared, understated 16px stroke arrow pointing right. Diagonal arrows are reserved for external web pages; utility/contact links and non-interactive value rows omit arrows. Each theme supplies its own colors and typography; Pastel Serif retains its larger supporting text and white company-card panels.
 
 | Service phrase | Destination company |
 | --- | --- |
@@ -78,9 +95,9 @@ All seven designs place **Find the service you need** in a box at the bottom of 
 These labels describe existing Beamco-derived scope. No additional capabilities have been introduced. `src/data/services.ts` is the single service-to-company mapping; `ServiceStrip.astro` renders it with page-specific anchor prefixes.
 
 - The row loops seamlessly and pauses on hover/focus, with no visible playback controls. Offscreen strips pause. Reduced-motion preferences disable autoplay and expose an ordinary manually scrollable row; keyboard navigation also uses the static row. Duplicate loop links are excluded from the accessibility tree and tab order.
-- A service click scrolls to its company card first. After scrolling settles for 120ms, a further 60ms pause precedes focusing and pinning the lift reveal. Hover/focus reveals are suppressed during this navigation, and another service selection or pointer, keyboard, wheel or touch input cancels the pending reveal. The selection stays expanded until dismissed or another company is selected. Hover and keyboard focus reveal the same content; tap/click pins or closes it. Following the [Tarento industry-card reference](https://www.tarento.com/industries/), hover uses a 60ms entry delay and a 160ms exit delay and lifts the company title and description together inside a fixed frame over 400ms. Card and grid geometry do not change during interaction. CSS transitions reverse smoothly; reduced-motion preferences skip the movement. Frames reserve enough room for the full profile at each width; content and font changes update that measurement independently of hover. Escape closes an expanded card. All six companies have the interaction in all seven designs.
+- A service click scrolls to its company card first. After scrolling settles for 120ms, a further 60ms pause precedes focusing and pinning the lift reveal. Hover/focus reveals are suppressed during this navigation, and another service selection or pointer, keyboard, wheel or touch input cancels the pending reveal. The selection stays expanded until dismissed or another company is selected. Hover and keyboard focus reveal the same content; tap/click pins or closes it. Following the [Tarento industry-card reference](https://www.tarento.com/industries/), hover uses a 60ms entry delay and a 160ms exit delay and lifts the company title and description together inside a fixed frame over 400ms. Card and grid geometry do not change during interaction. CSS transitions reverse smoothly; reduced-motion preferences skip the movement. Frames reserve enough room for the full profile at each width; content and font changes update that measurement independently of hover. Escape closes an expanded card. All six companies have the interaction in all eight designs.
 - **Explore services** opens a themed, accessible in-page company preview with service information and an email enquiry link. This is the working prototype destination until dedicated company pages are built. It does not submit a form or send an enquiry automatically. The dialog supports Escape, a close button, focus containment and focus restoration.
-- `CompanyCard.astro`, `CompanyReveal.astro`, `CompanyPreview.astro`, `src/scripts/company-interactions.ts`, `src/styles/company-cards.css` and `src/styles/services.css` implement the shared behavior without changing the seven-way design selection.
+- `CompanyCard.astro`, `CompanyReveal.astro`, `CompanyPreview.astro`, `src/scripts/company-interactions.ts`, `src/styles/company-cards.css` and `src/styles/services.css` implement the shared behavior alongside the eight-way design selection.
 
 ### Project environments carousel
 

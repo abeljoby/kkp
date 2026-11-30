@@ -1,0 +1,217 @@
+.site-shell.lotus-shell {
+  --blue: #113a80; --navy: #08275a; --gold: #d7b777; --ink: #142e49; --muted: #5b6570; --paper: #f7f4ed; --line: #d9d6cd;
+  --strip-background: #f7f4ed; --strip-ink: #142e49; --strip-line: #d9d6cd;
+  --company-card-height: 410px; --company-panel-bg: #f7f4ed; --company-panel-ink: #142e49; --company-panel-muted: #5b6570;
+  color: var(--ink); background: var(--paper); font-family: 'Inter', Arial, sans-serif;
+}
+.lotus-shell .lotus-wrap { width: min(1380px, calc(100% - 112px)); margin-inline: auto; }
+.lotus-shell :is(h1,h2,h3,p,figure) { margin: 0; }
+.lotus-shell :is(h1,h2) { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
+.lotus-shell h2 { font-size: clamp(44px, 5.2vw, 76px); }
+.lotus-shell :is(h1,h2) em { font-weight: 400; }
+.lotus-shell p { font-size: 15px; line-height: 1.85; }
+.lotus-shell a { text-underline-offset: 5px; }
+.lotus-shell :focus-visible { outline-color: #be963f; }
+.lotus-shell :is(.lotus-hero,.lotus-header,.lotus-contact,.lotus-footer) :focus-visible { outline-color: #f5d795; }
+.lotus-shell [id] { scroll-margin-top: 25px; }
+.lotus-shell .lotus-section { padding-block: 112px; }
+.lotus-shell .lotus-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 44px; padding: 16px 0; border-bottom: 1px solid #9b8967; font-size: 13px; font-weight: 500; text-decoration: none; }
+.lotus-shell .lotus-link:hover { border-color: currentColor; }
+.lotus-shell .lotus-light-link { color: #f7e5b9; border-color: #d7b77770; }
+.lotus-shell .lotus-skip { position: absolute; top: -100px; left: 16px; z-index: 100; background: var(--paper); padding: 16px; }
+.lotus-shell .lotus-skip:focus { top: 16px; }
+.lotus-shell .lotus-header { position: relative; z-index: 10; background: var(--navy); color: var(--paper); }
+.lotus-shell .lotus-header-inner { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 28px; border-bottom: 1px solid #ffffff25; }
+.lotus-shell .lotus-brand { display: flex; align-items: center; gap: 15px; text-decoration: none; flex-shrink: 0; }
+.lotus-shell .lotus-brand img { width: 52px; height: 52px; border-radius: 50%; }
+.lotus-shell .lotus-brand > span { font: 500 21px/1.2 Georgia, serif; letter-spacing: .08em; }
+.lotus-shell .main-nav { display: flex; align-items: center; gap: 30px; }
+.lotus-shell .main-nav a { font-size: 12px; text-decoration: none; padding-block: 14px; }
+.lotus-shell .main-nav a:hover { color: #e8c88b; }
+.lotus-shell .lotus-header-contact { display: inline-flex; align-items: center; gap: 30px; padding-block: 12px; border-bottom: 1px solid var(--gold); font-size: 12px; text-decoration: none; }
+.lotus-shell .menu-toggle { display: none; }
+.lotus-shell .lotus-hero { background: radial-gradient(ellipse at 78% 42%, #16468b 0, #0c316c 34%, var(--navy) 70%); color: var(--paper); overflow: hidden; }
+.lotus-shell .lotus-hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: min(740px, calc(100svh - 104px)); padding-block: 58px 65px; gap: 25px; }
+.lotus-shell .lotus-hero-copy { position: relative; z-index: 2; }
+.lotus-shell h1 { font-size: clamp(72px, 7.4vw, 116px); }
+.lotus-shell h1 em { color: #efc0d2; }
+.lotus-shell .lotus-hero-description { margin-top: 26px; color: #d6deea; font-size: 14px; line-height: 1.8; }
+.lotus-shell .lotus-hero-copy .lotus-link { margin-top: 12px; }
+.lotus-shell .lotus-hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 0; }
+.lotus-shell .lotus-mark { width: 100%; overflow: visible; display: block; }
+.lotus-shell .lotus-hero-art > .lotus-mark { position: relative; width: 96%; filter: drop-shadow(0 22px 25px #02133245); transform: translateY(calc(var(--hero-progress, 0) * -28px)) scale(calc(1 + var(--hero-progress, 0) * .12)); }
+.lotus-shell .lotus-orbit { position: absolute; border: 1px solid #d7b77726; border-radius: 50%; pointer-events: none; }
+.lotus-shell .lotus-orbit-one { inset: 1%; }
+.lotus-shell .lotus-orbit-two { inset: -7%; border-style: dashed; border-color: #d7b77716; }
+.lotus-shell .lotus-petal { transform-origin: 384px 430px; }
+.lotus-shell .lotus-hero-art .lotus-petal { transform: rotate(calc(var(--petal-side) * var(--hero-progress, 0) * 9deg)); }
+.lotus-shell.is-lotus-active .lotus-hero-art .petal-outline { animation: lotus-trace 1.5s ease both; animation-delay: var(--petal-delay); }
+.lotus-shell.is-lotus-active .lotus-hero-art .petal-fill { animation: lotus-fill 1.4s ease both; animation-delay: calc(var(--petal-delay) + .2s); }
+.lotus-shell.is-lotus-active .lotus-hero-art .lotus-petal { animation: lotus-open 1.8s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--petal-delay); }
+@keyframes lotus-trace { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes lotus-fill { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lotus-open { from { transform: rotate(calc(var(--petal-side) * -12deg)) scale(.91); } }
+.lotus-shell .lotus-unfold { position: relative; background: var(--navy); color: var(--paper); }
+.lotus-shell .lotus-unfold-stage { position: relative; height: 700px; overflow: hidden; }
+.lotus-shell .lotus-unfold-intro { position: absolute; z-index: 2; top: 11%; left: 8%; pointer-events: none; }
+.lotus-shell .lotus-photo-window { position: absolute; inset: 0; overflow: hidden; }
+.lotus-shell .lotus-photo-window > img { width: 100%; height: 100%; object-fit: cover; }
+.lotus-shell .lotus-photo-window:focus-within { clip-path: none !important; }
+.lotus-shell .lotus-photo-window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #041d43a6, #041d430a), linear-gradient(0deg, #03182dd9, transparent 65%); }
+.lotus-shell .lotus-photo-caption { position: absolute; left: 8%; bottom: 18%; z-index: 1; }
+.lotus-shell .lotus-photo-caption > p { font: 400 clamp(32px, 3.2vw, 48px)/1.15 'Cormorant Garamond', Georgia, serif; margin-block: 18px; }
+.lotus-shell .lotus-thread { position: absolute; inset: 0; width: 100%; height: 100%; color: #d7b77770; pointer-events: none; }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .lotus-shell.lotus-motion .lotus-unfold { height: 165vh; }
+  .lotus-shell.lotus-motion .lotus-unfold-stage { position: sticky; top: 0; height: 100vh; }
+  .lotus-shell.lotus-motion .lotus-unfold-intro { opacity: calc(1 - var(--unfold-progress, 0) * 2.5); }
+  .lotus-shell.lotus-motion .lotus-photo-caption { opacity: clamp(0, (var(--unfold-progress, 0) - .7) * 5, 1); }
+  .lotus-shell.lotus-motion .lotus-photo-caption:focus-within { opacity: 1; }
+  .lotus-shell.lotus-motion .lotus-thread { opacity: calc(1 - var(--unfold-progress, 0)); }
+}
+.lotus-shell .lotus-section-heading { text-align: center; }
+.lotus-shell .lotus-section-heading h2 { margin-bottom: 22px; }
+.lotus-shell .lotus-section-heading > p:last-child { color: var(--muted); }
+.lotus-shell .lotus-expertise-grid { display: grid; grid-template-columns: .95fr 1fr; gap: 100px; margin-top: 68px; align-items: start; }
+.lotus-shell .lotus-service-art { position: sticky; top: 30px; }
+.lotus-shell .lotus-service-art > .lotus-mark { width: 58%; margin: 0 auto 30px; }
+.lotus-shell .lotus-service-art .lotus-petal { opacity: .4; transition: opacity .4s, transform .4s; }
+.lotus-shell .lotus-service-art .lotus-petal.is-highlighted { opacity: 1; transform: translateY(-5px); }
+.lotus-shell .lotus-need-images { height: 210px; overflow: hidden; border-radius: 2px 55px 2px 2px; }
+.lotus-shell .lotus-need-images img { width: 100%; height: 100%; object-fit: cover; }
+.lotus-shell .lotus-need { border-top: 1px solid var(--line); }
+.lotus-shell .lotus-need:last-child { border-bottom: 1px solid var(--line); }
+.lotus-shell .lotus-need summary { display: flex; align-items: center; gap: 20px; padding-block: 26px; list-style: none; cursor: pointer; }
+.lotus-shell .lotus-need summary::-webkit-details-marker { display: none; }
+.lotus-shell .lotus-need h3 { font: 400 clamp(24px, 2.3vw, 32px)/1.2 'Cormorant Garamond', Georgia, serif; }
+.lotus-shell .lotus-need-symbol { font-size: 23px; font-weight: 300; margin-left: auto; transition: transform .3s; }
+.lotus-shell .lotus-need[open] .lotus-need-symbol { transform: rotate(45deg); }
+.lotus-shell .lotus-need-body { padding: 0 0 27px; }
+.lotus-shell .lotus-need-body p { font-size: 14px; color: var(--muted); }
+.lotus-shell .lotus-need-body ul { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin-block: 20px; }
+.lotus-shell .lotus-need-body li { font-size: 10px; border-bottom: 1px solid #d7b777; padding-bottom: 7px; }
+.lotus-shell .lotus-specialists { display: grid; gap: 4px; }
+.lotus-shell .lotus-specialists a { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 12px; padding-block: 9px; text-decoration: none; }
+.lotus-shell .lotus-specialists a:hover { text-decoration: underline; }
+.lotus-shell .lotus-work { background: #ebe8df; }
+.lotus-shell .lotus-work-heading { display: grid; grid-template-columns: 1.5fr .7fr; align-items: end; gap: 70px; margin-bottom: 56px; }
+.lotus-shell .lotus-work-heading h2 { font-size: clamp(42px, 4.7vw, 66px); }
+.lotus-shell .lotus-work-heading > p { color: var(--muted); font-size: 14px; }
+.lotus-shell .lotus-work-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 70px; }
+.lotus-shell .lotus-finish > img { width: 100%; height: 490px; object-fit: cover; border-radius: 2px 100px 2px 2px; }
+.lotus-shell .lotus-engineering { padding-top: 125px; }
+.lotus-shell .lotus-engineering > img { width: 100%; height: 290px; object-fit: cover; }
+.lotus-shell .lotus-work figcaption { display: grid; gap: 12px; padding-top: 22px; }
+.lotus-shell .lotus-work figcaption > span { font-size: 11px; color: var(--muted); }
+.lotus-shell .lotus-engineering > a { margin-top: 22px; }
+.lotus-shell .lotus-company-heading { display: flex; justify-content: space-between; align-items: end; gap: 60px; margin-bottom: 55px; }
+.lotus-shell .lotus-company-heading > p { max-width: 340px; color: var(--muted); font-size: 14px; }
+.lotus-shell .lotus-company-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.site-shell.lotus-shell .company-card.interactive-company[data-lift-card] .company-panel-heading h3 { font: 500 27px/1.05 'Cormorant Garamond', Georgia, serif; letter-spacing: -.025em; }
+.site-shell.lotus-shell .company-card.interactive-company[data-lift-card] { border-color: #d9d6cd; }
+.lotus-shell .lotus-leadership { position: relative; overflow: hidden; border-top: 1px solid var(--line); }
+.lotus-shell .lotus-leadership-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px; align-items: center; position: relative; z-index: 1; }
+.lotus-shell .lotus-leadership-grid figure img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 42% center; }
+.lotus-shell .lotus-leadership-grid figcaption { display: grid; gap: 7px; font-size: 11px; margin-top: 20px; }
+.lotus-shell .lotus-leadership-grid figcaption strong { font-size: 13px; font-weight: 500; }
+.lotus-shell .lotus-leadership-grid figcaption span { color: var(--muted); }
+.lotus-shell .lotus-leadership-copy h2 { margin-bottom: 30px; font-size: clamp(40px, 4vw, 58px); }
+.lotus-shell .lotus-leadership-copy > p { color: var(--muted); font-size: 14px; margin-top: 16px; }
+.lotus-shell .lotus-leadership-mark { position: absolute; right: -140px; bottom: -100px; width: 600px; opacity: .18; pointer-events: none; }
+.lotus-shell .lotus-leadership-mark .petal-fill { display: none; }
+.lotus-shell .lotus-contact { background: var(--navy); color: var(--paper); overflow: hidden; }
+.lotus-shell .lotus-contact-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 70px; align-items: center; }
+.lotus-shell .lotus-contact h2 { font-size: clamp(58px, 7.6vw, 110px); margin-bottom: 25px; }
+.lotus-shell .lotus-contact h2 em { color: #efc0d2; }
+.lotus-shell .lotus-contact-grid p { color: #d6deea; font-size: 14px; }
+.lotus-shell .lotus-contact-art { opacity: .9; }
+.lotus-shell .lotus-contact-art.is-assembled .lotus-petal { animation: lotus-open 1.6s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--petal-delay); }
+.lotus-shell .lotus-button { display: inline-flex; gap: 45px; align-items: center; justify-content: space-between; color: var(--navy); background: #e3c68d; padding: 20px 26px; margin-top: 30px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.lotus-shell .lotus-button:hover { background: #f3dba7; }
+.lotus-shell .lotus-contact-routes { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 30px; border-top: 1px solid #ffffff30; padding-top: 38px; margin-top: 75px; }
+.lotus-shell .lotus-contact-routes > * { font-size: 15px; line-height: 1.7; text-decoration: none; overflow-wrap: anywhere; }
+.lotus-shell .lotus-footer { background: #061e46; color: #d6deea; padding-block: 32px; }
+.lotus-shell .lotus-footer .lotus-wrap { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.lotus-shell .lotus-footer .lotus-wrap > span, .lotus-shell .lotus-footer .lotus-wrap > a:last-child { font-size: 10px; }
+.company-preview[data-design='lotus'] { --preview-bg: #f7f4ed; --preview-ink: #142e49; --preview-blue: #08275a; }
+.company-preview[data-design='lotus'] h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 42px; }
+@media (max-width: 1100px) {
+  .lotus-shell .lotus-wrap { width: calc(100% - 64px); }
+  .lotus-shell .main-nav { gap: 20px; }
+  .lotus-shell .lotus-expertise-grid { gap: 50px; }
+  .lotus-shell .lotus-company-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .lotus-shell .lotus-leadership-grid { gap: 55px; }
+}
+@media (max-width: 900px) {
+  .lotus-shell .lotus-header-inner { min-height: 88px; }
+  .lotus-shell .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 18px 32px; background: var(--navy); border-bottom: 1px solid #ffffff30; }
+  .lotus-shell .main-nav.is-open { display: grid; }
+  .lotus-shell .main-nav a { font-size: 15px; }
+  .lotus-shell .menu-toggle { display: grid; gap: 6px; padding: 13px 9px; width: 44px; height: 44px; align-content: center; border: 1px solid #ffffff50; background: transparent; color: inherit; }
+  .lotus-shell .menu-toggle span { width: 24px; height: 1px; background: currentColor; }
+  .lotus-shell .lotus-header-contact { margin-left: auto; }
+  .lotus-shell .lotus-hero-grid { min-height: 620px; }
+  .lotus-shell h1 { font-size: clamp(65px, 8.7vw, 80px); }
+  .lotus-shell .lotus-unfold-stage { height: 620px; }
+  .lotus-shell .lotus-section { padding-block: 80px; }
+  .lotus-shell .lotus-work-heading { gap: 35px; }
+  .lotus-shell .lotus-work-grid { gap: 32px; }
+  .lotus-shell .lotus-finish > img { height: 390px; }
+  .lotus-shell .lotus-engineering > img { height: 240px; }
+}
+@media (max-width: 640px) {
+  .lotus-shell .lotus-wrap { width: calc(100% - 40px); }
+  .lotus-shell .lotus-header-inner { min-height: 80px; gap: 15px; }
+  .lotus-shell .lotus-brand { gap: 10px; }
+  .lotus-shell .lotus-brand img { width: 42px; height: 42px; }
+  .lotus-shell .lotus-brand > span { font-size: 17px; }
+  .lotus-shell .lotus-header-contact { display: none; }
+  .lotus-shell .menu-toggle { margin-left: auto; }
+  .lotus-shell .lotus-hero-grid { display: flex; flex-direction: column; gap: 36px; padding-block: 35px 30px; min-height: 0; }
+  .lotus-shell .lotus-hero-art { order: -1; width: min(72%, 280px); }
+  .lotus-shell .lotus-hero-copy { text-align: center; width: 100%; }
+  .lotus-shell h1 { font-size: clamp(56px, 14vw, 86px); }
+  .lotus-shell h1 br:last-of-type { display: none; }
+  .lotus-shell h1 em::after { content: ' '; }
+  .lotus-shell .lotus-hero-description { margin-top: 20px; font-size: 13px; }
+  .lotus-shell .lotus-hero-copy .lotus-link { padding-block: 12px; }
+  .lotus-shell .lotus-unfold-stage { height: 580px; }
+  .lotus-shell .lotus-unfold-intro { top: 9%; left: 24px; }
+  .lotus-shell .lotus-unfold-intro h2 { font-size: 50px; }
+  .lotus-shell .lotus-photo-caption { left: 24px; bottom: 19%; }
+  .lotus-shell .lotus-thread { display: none; }
+  .lotus-shell .lotus-section { padding-block: 65px; }
+  .lotus-shell h2 { font-size: clamp(40px, 11vw, 56px); }
+  .lotus-shell .lotus-section-heading { text-align: left; }
+  .lotus-shell .lotus-section-heading > p:last-child { font-size: 13px; }
+  .lotus-shell .lotus-section-heading > p:last-child br { display: none; }
+  .lotus-shell .lotus-expertise-grid { display: flex; flex-direction: column; gap: 25px; margin-top: 30px; }
+  .lotus-shell .lotus-service-art { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 18px; position: relative; top: auto; width: 100%; }
+  .lotus-shell .lotus-service-art > .lotus-mark { width: 100%; margin: 0; }
+  .lotus-shell .lotus-need-images { height: 155px; border-radius: 2px 35px 2px 2px; }
+  .lotus-shell .lotus-needs { width: 100%; }
+  .lotus-shell .lotus-need summary { gap: 14px; padding-block: 23px; }
+  .lotus-shell .lotus-need h3 { font-size: 27px; }
+  .lotus-shell .lotus-need-body { padding-left: 0; }
+  .lotus-shell .lotus-work-heading, .lotus-shell .lotus-work-grid, .lotus-shell .lotus-leadership-grid, .lotus-shell .lotus-contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  .lotus-shell .lotus-work-heading { margin-bottom: 30px; }
+  .lotus-shell .lotus-work-heading h2 { font-size: 42px; }
+  .lotus-shell .lotus-finish > img { height: 320px; border-top-right-radius: 70px; }
+  .lotus-shell .lotus-engineering { padding-top: 12px; margin-left: 35px; }
+  .lotus-shell .lotus-company-heading { display: block; margin-bottom: 35px; }
+  .lotus-shell .lotus-company-heading > p { margin-top: 24px; }
+  .lotus-shell .lotus-company-grid { grid-template-columns: 1fr; gap: 24px; }
+  .lotus-shell .lotus-leadership-grid figure { max-width: 380px; }
+  .lotus-shell .lotus-leadership-copy h2 { font-size: 44px; }
+  .lotus-shell .lotus-contact h2 { font-size: 65px; }
+  .lotus-shell .lotus-contact-art { width: 52%; margin: 5px auto; }
+  .lotus-shell .lotus-contact-routes { grid-template-columns: 1fr; gap: 25px; margin-top: 25px; }
+  .lotus-shell .lotus-footer .lotus-wrap { flex-wrap: wrap; }
+  .lotus-shell .lotus-footer .lotus-brand { width: 100%; margin-bottom: 10px; }
+  .lotus-shell .lotus-footer { padding-bottom: 105px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lotus-shell:not([hidden])) { scroll-behavior: auto; }
+  .lotus-shell *, .lotus-shell *::before, .lotus-shell *::after { animation: none !important; transition: none !important; }
+  .lotus-shell .lotus-hero-art > .lotus-mark, .lotus-shell .lotus-hero-art .lotus-petal { transform: none; }
+}

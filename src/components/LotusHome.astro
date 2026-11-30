@@ -1,0 +1,72 @@
+---
+import LotusMark from './LotusMark.astro';
+import LinkArrow from './LinkArrow.astro';
+import CompanyCard from './CompanyCard.astro';
+import ServiceHeading from './ServiceHeading.astro';
+import ServiceStrip from './ServiceStrip.astro';
+import { directory, needs } from '../data/homepage';
+import { chairmanMessage } from '../data/group';
+import '../styles/lotus.css';
+const asset = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+---
+<div class="site-shell lotus-shell" data-design="lotus" hidden>
+  <a class="lotus-skip" href="#lotus-main">Skip to content</a>
+  <header class="site-header lotus-header" id="lotus-top"><div class="lotus-wrap lotus-header-inner">
+    <a class="lotus-brand" href="#lotus-top" aria-label="KKP Group home"><img src={asset('/images/brand/kkp-group-logo.png')} alt="KKP Group" width="56" height="56" /><span aria-hidden="true">KKP GROUP</span></a>
+    <nav class="main-nav" id="lotus-navigation" aria-label="Main navigation"><a href="#lotus-expertise">Expertise</a><a href="#lotus-work">Our work</a><a href="#lotus-companies">Our companies</a><a href="#lotus-group">Our story</a></nav>
+    <a class="lotus-header-contact" href="#lotus-contact">Let’s talk <LinkArrow /></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="lotus-navigation"><span></span><span></span></button>
+  </div></header>
+  <main id="lotus-main">
+    <section class="lotus-hero" aria-labelledby="lotus-title">
+      <div class="lotus-wrap lotus-hero-grid">
+        <div class="lotus-hero-copy"><h1 id="lotus-title">Expertise,<br /><em>unfolding</em><br />together.</h1><p class="lotus-hero-description">From the first build to the everyday.<br />Construction, interiors and property care,<br class="lotus-desktop-break" /> connected through KKP Group.</p><a class="lotus-link lotus-light-link" href="#lotus-expertise">Find your expertise <LinkArrow /></a></div>
+        <div class="lotus-hero-art"><div class="lotus-orbit lotus-orbit-one"></div><div class="lotus-orbit lotus-orbit-two"></div><LotusMark id="lotus-hero" /></div>
+      </div>
+    </section>
+
+    <section class="lotus-unfold" id="lotus-unfold" aria-labelledby="lotus-unfold-title">
+      <div class="lotus-unfold-stage">
+        <div class="lotus-unfold-intro"><h2 id="lotus-unfold-title">Space for<br /><em>possibility.</em></h2></div>
+        <div class="lotus-photo-window"><img src={asset('/images/beamco/webimg/innerbanner05.jpg')} alt="Interior seating framed by decorative timber screens" width="1920" height="552" loading="lazy" /><div class="lotus-photo-caption"><p>Every space is the meeting<br />of many kinds of expertise.</p><a href="#lotus-expertise" class="lotus-link lotus-light-link">Explore the connections <LinkArrow /></a></div></div>
+        <svg class="lotus-thread" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M 1000 40 C 660 0 880 440 470 470 S 190 540 0 600" fill="none" stroke="currentColor" stroke-width="1" /></svg>
+        <ServiceHeading prefix="lotus-" />
+      </div>
+    </section>
+    <ServiceStrip prefix="lotus-" />
+
+    <section class="lotus-expertise lotus-section" id="lotus-expertise" aria-labelledby="lotus-expertise-title"><div class="lotus-wrap">
+      <div class="lotus-section-heading"><h2 id="lotus-expertise-title">What does your space<br /><em>need next?</em></h2><p>A new beginning. A new purpose. Everyday care.<br />Find the right expertise for what comes next.</p></div>
+      <div class="lotus-expertise-grid"><div class="lotus-service-art"><LotusMark id="lotus-services" /><div class="lotus-need-images">{needs.map((need, i) => <img data-lotus-image={i} hidden={i !== 0} src={asset(need.image)} alt={need.alt} width="1920" height="552" loading="lazy" />)}</div></div>
+        <div class="lotus-needs">{needs.map((need, i) => <details class="lotus-need" id={`lotus-${need.id}`} name="lotus-requirements" data-lotus-need={i} open={i === 0}>
+          <summary><h3>{need.short}</h3><span class="lotus-need-symbol" aria-hidden="true">+</span></summary>
+          <div class="lotus-need-body"><p>{need.description}</p><ul>{need.scope.map((scope) => <li>{scope}</li>)}</ul><div class="lotus-specialists">{need.companyIds.map((id) => <a href={`#lotus-${id}`}>{directory.find((company) => company.id === id)!.name}<LinkArrow /></a>)}</div></div>
+        </details>)}</div>
+      </div>
+    </div></section>
+
+    <section class="lotus-work lotus-section" id="lotus-work" aria-labelledby="lotus-work-title"><div class="lotus-wrap">
+      <div class="lotus-work-heading"><h2 id="lotus-work-title">Some of the work you see.<br /><em>Some you rely on.</em></h2><p>A finished interior is only part of a building’s story. Behind it are the systems, materials and care that make the space usable.</p></div>
+      <div class="lotus-work-grid"><figure class="lotus-finish"><img src={asset('/images/beamco/webimg/innerbanner04.jpg')} alt="Panel saw and work surfaces in a carpentry workshop" width="1920" height="552" loading="lazy" /><figcaption><span>Carpentry & bespoke woodwork</span></figcaption></figure><figure class="lotus-engineering"><img src={asset('/images/beamco/webimg/projects-list-beamelectro01.jpg')} alt="Mechanical equipment and pipework from the Beamco archive" width="360" height="276" loading="lazy" /><figcaption><span>Mechanical building services</span></figcaption><a class="lotus-link" href="#lotus-companies">Meet the specialists <LinkArrow /></a></figure></div>
+    </div></section>
+
+    <section class="lotus-companies lotus-section" id="lotus-companies" aria-labelledby="lotus-companies-title"><div class="lotus-wrap">
+      <div class="lotus-company-heading"><div><h2 id="lotus-companies-title">Individual strengths.<br /><em>Shared purpose.</em></h2></div><p>Explore the businesses behind our engineering, construction, interiors, property care and workspace services.</p></div>
+      <div class="lotus-company-grid">{directory.map((company) => <CompanyCard company={company} prefix="lotus-" />)}</div>
+    </div></section>
+
+    <section class="lotus-leadership lotus-section" id="lotus-group" aria-labelledby="lotus-group-title"><div class="lotus-wrap lotus-leadership-grid">
+      <figure><img src={asset('/images/beamco/webimg/chairman.jpg')} alt="K. K. Peethambaran in his office" width="767" height="511" loading="lazy" /><figcaption><strong>K. K. Peethambaran</strong><span>Chairman & Managing Director</span></figcaption></figure>
+      <div class="lotus-leadership-copy"><h2 id="lotus-group-title">{chairmanMessage.title}</h2>{chairmanMessage.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+    </div><div class="lotus-leadership-mark"><LotusMark id="lotus-story" /></div></section>
+
+    <section class="lotus-contact lotus-section" id="lotus-contact" aria-labelledby="lotus-contact-title"><div class="lotus-wrap">
+      <div class="lotus-contact-grid"><div><h2 id="lotus-contact-title">What are you<br /><em>working on?</em></h2><p>Tell us about the space, the scope and the location.<br />Let’s find the right expertise for your next step.</p><a class="lotus-button" href="mailto:beamco@beamcointl.com?subject=Enquiry%20for%20KKP%20Group">Start a conversation <LinkArrow /></a></div><div class="lotus-contact-art"><LotusMark id="lotus-contact-mark" /></div></div>
+      <div class="lotus-contact-routes"><a href="mailto:beamco@beamcointl.com">beamco@beamcointl.com</a><a href="tel:+97144226185">+971 4 422 6185</a><div>XL Tower, Business Bay<br />United Arab Emirates</div></div>
+    </div></section>
+  </main>
+  <footer class="lotus-footer"><div class="lotus-wrap"><a class="lotus-brand" href="#lotus-top" aria-label="KKP Group home"><img src={asset('/images/brand/kkp-group-logo.png')} alt="KKP Group" width="48" height="48" loading="lazy" /><span aria-hidden="true">KKP GROUP</span></a><span>© 2026 KKP Group</span><a href="#lotus-top">Back to top ↑</a></div></footer>
+</div>
+<script>
+  import '../scripts/lotus-interactions';
+</script>

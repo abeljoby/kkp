@@ -8,6 +8,7 @@ import CompanyPreview from '../components/CompanyPreview.astro';
 import CompanyCard from '../components/CompanyCard.astro';
 import LegacyHome from '../components/LegacyHome.astro';
 import OriginalHome from '../components/OriginalHome.astro';
+import LotusHome from '../components/LotusHome.astro';
 import { directory, needs } from '../data/homepage';
 import { chairmanMessage } from '../data/group';
 
@@ -24,6 +25,9 @@ const designGroups = [
     { id: 'signature', number: '05', name: 'Signature', detail: 'Royal blue · interactive service explorer', color: '#123d8d' },
     { id: 'corporate', number: '06', name: 'Corporate', detail: 'White and navy · interactive service explorer', color: '#f1f3f6' },
     { id: 'precision', number: '07', name: 'Precision', detail: 'Ink blue · interactive service explorer', color: '#101d33' },
+  ] },
+  { label: 'Brand-led concept', options: [
+    { id: 'lotus', number: '08', name: 'The Unfolding Lotus', detail: 'Animated lotus · a connected scrolling story', color: '#eaa1c4' },
   ] },
 ];
 ---
@@ -88,6 +92,7 @@ const designGroups = [
   </div>
   <OriginalHome />
   <LegacyHome />
+  <LotusHome />
   <CompanyPreview />
 
   <aside class="design-switcher" aria-label="Prototype design options">
@@ -97,7 +102,7 @@ const designGroups = [
         <p class="switcher-group-label">{group.label}</p>
         <div class="design-options" role="group" aria-label={group.label}>{group.options.map((design) => <button class="design-option" type="button" data-choice={design.id} data-label={`${design.number} / ${design.name}`} aria-pressed={design.id === 'previous-signature' ? 'true' : 'false'}><span class="option-swatch" style={`--swatch: ${design.color}`}></span><span><b>{design.number} — {design.name}</b><small>{design.detail}</small></span><span class="option-check" aria-hidden="true">✓</span></button>)}</div>
       </>)}
-      <p class="switcher-hint">Seven saved directions for design review.</p>
+      <p class="switcher-hint">Eight saved directions for design review.</p>
     </div>
     <span class="sr-only design-status" role="status"></span>
   </aside>
@@ -106,26 +111,31 @@ const designGroups = [
     const shell = document.querySelector<HTMLElement>('.new-shell');
     const previous = document.querySelector<HTMLElement>('.previous-shell');
     const legacy = document.querySelector<HTMLElement>('.legacy-shell');
+    const lotus = document.querySelector<HTMLElement>('.lotus-shell');
     const trigger = document.querySelector<HTMLButtonElement>('.switcher-trigger');
     const panel = document.querySelector<HTMLElement>('.switcher-panel');
     const choices = [...document.querySelectorAll<HTMLButtonElement>('.design-option')];
     const allowed = choices.map((choice) => choice.dataset.choice);
     const setDesign = (design: string, announce = false) => {
-      if (!allowed.includes(design) || !shell || !previous || !legacy) return;
+      if (!allowed.includes(design) || !shell || !previous || !legacy || !lotus) return;
       const isPrevious = design.startsWith('previous-');
       const isHybrid = design === 'modern-heritage';
-      shell.hidden = isPrevious || isHybrid;
+      const isLotus = design === 'lotus';
+      shell.hidden = isPrevious || isHybrid || isLotus;
       previous.hidden = !isPrevious;
       legacy.hidden = !isHybrid;
+      lotus.hidden = !isLotus;
       if (isPrevious) previous.dataset.design = design.slice('previous-'.length);
-      else if (!isHybrid) shell.dataset.design = design;
+      else if (!isHybrid && !isLotus) shell.dataset.design = design;
       choices.forEach((choice) => choice.setAttribute('aria-pressed', String(choice.dataset.choice === design)));
       const label = choices.find((choice) => choice.dataset.choice === design)?.dataset.label ?? design;
       document.querySelector('.current-design')!.textContent = label;
       if (announce) document.querySelector('.design-status')!.textContent = `${label} design selected`;
       try { localStorage.setItem('kkp-design-v3', design); } catch { /* Review works without storage. */ }
     };
-    try { setDesign(localStorage.getItem('kkp-design-v3') ?? 'previous-signature'); } catch {}
+    const requestedDesign = new URLSearchParams(location.search).get('design');
+    if (requestedDesign && allowed.includes(requestedDesign)) setDesign(requestedDesign);
+    else { try { setDesign(localStorage.getItem('kkp-design-v3') ?? 'previous-signature'); } catch {} }
     const togglePanel = (open: boolean, restoreFocus = false) => {
       trigger?.setAttribute('aria-expanded', String(open));
       if (panel) panel.hidden = !open;
@@ -137,7 +147,10 @@ const designGroups = [
       setDesign(choice.dataset.choice ?? 'previous-signature', true);
       togglePanel(false, true);
       // A previous section hash may refer to the now-hidden reference concept.
-      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      const reviewUrl = new URL(location.href);
+      reviewUrl.hash = '';
+      if (reviewUrl.searchParams.has('design')) reviewUrl.searchParams.set('design', choice.dataset.choice ?? 'previous-signature');
+      history.replaceState(null, '', reviewUrl.pathname + reviewUrl.search);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }));
     document.addEventListener('click', (event) => {
