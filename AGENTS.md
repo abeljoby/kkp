@@ -26,6 +26,7 @@ Use the port reported by `status`; another process or stale lock can cause Astro
 - Content and contact details were adapted from the former Beamco site and are provisional. Do not treat company names, group history, claims, or contact information as client-approved. See `README.md` for the review checklist and decisions.
 - The future material request form and approval workflow are out of scope for this static prototype. They will need a backend with authentication, durable storage, and server-enforced approvals; do not implement approval state in local storage or the public page.
 - Keep `README.md` current when hosting, content, architecture, or design-direction decisions change.
+- MRF planning is documented in `docs/mrf-implementation-draft.md`, based on the client-supplied workflow. It proposes a separate Laravel/PHP portal for cPanel; it is not an implemented backend or approved hosting decision. Preserve the seven marketing concepts when working on this proposal.
 
 ## Build
 

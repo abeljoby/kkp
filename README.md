@@ -1,5 +1,9 @@
 # KKP Group website prototype
 
+## MRF implementation proposal
+
+See [the MRF implementation draft](docs/mrf-implementation-draft.md) for the proposed separate Laravel/PHP portal, workflow, roles, inventory rules, exact stack, cPanel deployment steps and client decisions still needed. This is a planning document; no MRF backend has been implemented. The public Astro site remains static.
+
 An Astro landing page prototype for KKP Group, a UAE-based group described on the existing Beamco International website. The current page is a static concept for design review; it is not yet approved brand or production copy.
 
 ## Run locally
